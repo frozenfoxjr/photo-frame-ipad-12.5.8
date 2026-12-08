@@ -1,0 +1,8 @@
+사진액자 웹 앱 1.0 — 윈도우 / iOS 12 테스트용
+1. 압축을 풀고 VS Code에서 폴더 열기. index.html은 화면, style.css는 디자인, app.js는 기능, sw.js는 오프라인 캐시.
+2. 윈도우에서 Python이 설치되어 있다면 폴더에서 터미널을 열고 py -m http.server 8000 실행. Edge/Chrome에서 http://localhost:8000 접속. 또는 VS Code Live Server 확장으로 localhost 실행.
+3. 사진 20장 정도 추가, 재생, 앨범, 새로고침 후 사진 유지 확인. 사진은 IndexedDB 내부 저장; 원본은 수정하지 않음.
+4. 아이패드 설치는 HTTPS 필요. GitHub Pages 공개 저장소에 index.html, style.css, app.js, sw.js, manifest.json, icon.png 업로드. Settings > Pages > Deploy from a branch > main / (root) > Save. 생성 주소를 아이패드 Safari에서 열고 공유 > 홈 화면에 추가. 개인 사진은 GitHub에 올리지 않음.
+5. 홈 화면 아이콘으로 온라인 상태에서 다시 실행한 뒤 오프라인 캐시 준비 메시지 확인. 그 화면에서 사진 20장 추가. 비행기 모드로 전환하고 앱을 완전히 종료한 뒤 다시 실행. 사진 재생과 보존 확인. 이후 100장, 1000장 순으로 확대.
+6. 설정 > 디스플레이 및 밝기 > 자동 잠금 > 안 함 (가능한 경우). 장시간 충전 중 발열 주의.
+주의: iOS 12 실기기 테스트 미실시. 저장 한도, 오래된 WebKit의 사진 방향/형식, 캐시 유실 가능성 있음. HEIC 등은 브라우저가 해독할 수 없으면 실패로 표시. 앨범은 웹 앱 내부 앨범이며 사진 앱 앨범 자동 연동 불가. 사진 최대 긴 변 1600px, JPEG 품질 0.82. 중복 추가 시 별도 복사본 생성. 웹 앱을 삭제하거나 사이트 데이터를 지우면 사진이 유실될 수 있음. 소스 변경 후 배포할 때 sw.js의 CACHE 이름 버전을 올릴 것.
